@@ -25,7 +25,10 @@ export function App({ data }: { data: Report }) {
           download={() => exportDecisions(data, state.edits, analysis.insights)}
         />
         <QueueFilters rows={rows} reset={reset} filter={filter} />
-        <div className="grid md:grid-cols-[35%_1fr] gap-5 items-start">
+        <div
+          data-nosnippet=""
+          className="grid md:grid-cols-[35%_1fr] gap-5 items-start"
+        >
           <MessageList state={state} />
           {!message ? (
             <div className={panel + " p-8"}>
@@ -49,7 +52,12 @@ export function App({ data }: { data: Report }) {
                 analysis={analysis}
                 update={update}
               />
-              <ReviewForm message={message} current={current} update={update} />
+              <ReviewForm
+                saved={state.saved}
+                message={message}
+                current={current}
+                update={update}
+              />
             </section>
           )}
         </div>

@@ -16,6 +16,7 @@ export function useInbox(data: Report) {
   const [edits, setEdits] = useState<Record<string, Decision>>(() =>
     loadDecisions(data.snapshot),
   );
+  const [saved, setSaved] = useState(true);
   const [filter, setFilter] = useState<Queue>("All");
   const [query, search] = useState("");
   const [selected, select] = useState("");
@@ -47,7 +48,7 @@ export function useInbox(data: Report) {
       ...edits,
       [message.id]: { ...current, status: "", ...change },
     };
-    saveDecisions(data.snapshot, next);
+    setSaved(saveDecisions(data.snapshot, next));
     setEdits(next);
   }
   function reset(q: Queue, id = "") {
@@ -58,6 +59,7 @@ export function useInbox(data: Report) {
     document.querySelector("#messages")?.scrollTo(0, 0);
   }
   return {
+    saved,
     rows,
     visible,
     done,

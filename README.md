@@ -75,3 +75,11 @@ Rules make decisions reproducible on this small fixture. They can miss mixed req
 Use a durable queue keyed by mailbox message ID, a live ticket lookup, sender verification and restricted storage. Send urgent cases to an acknowledged on-call queue. Retry transient failures and surface unresolved items to people. Replace browser storage with authenticated shared review history. Keep a manual fallback and a switch to disable sending.
 
 At an assumed minute per review, 1,800 messages take 30 staff hours per week, or 10 per agent before follow-up. At an illustrative ₹300/hour that is ₹9,000 per week. The rules incur ₹0 in model fees. Optional Ollama Cloud usage is extra and depends on selected messages and token counts. Budgeting ₹2,000/month for a small internal service and backups gives roughly ₹41,000/month including review time (52 weeks per year). This is a planning assumption, excluding integration, support and resolution work. One sample cannot predict savings.
+
+## Security and public demo
+
+This is a synthetic demonstration. Never publish real inboxes, keys or review exports. The public build embeds the fixture and disables network connections from scripts. It pins its script with a SHA-384 content security policy and verifies the JS and CSS assets using subresource integrity. React renders untrusted content as text. The public page includes a canonical URL, social preview and sitemap. Search snippets exclude the message workspace where supported.
+
+The optional Express server binds to loopback, checks the host and analysis request origin, limits analysis to 30 calls per minute and sends anti-framing, no-store and noindex headers. GitHub Pages cannot apply those custom response headers. Browser storage is shared by origin, including other Pages projects under the same domain. Use only sample data and export edits before clearing site data.
+
+These controls follow [OWASP XSS guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) and [OWASP CSP guidance](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html). They do not constitute a security audit. A real deployment needs authenticated users, authorization, separate origins and an appropriate retention policy.

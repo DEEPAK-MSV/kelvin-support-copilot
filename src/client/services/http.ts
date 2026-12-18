@@ -1,5 +1,6 @@
 const messages: Record<number, string> = {
   403: "This message cannot be analyzed.",
+  429: "Too many requests. Try again in one minute.",
   502: "Analysis failed. Check the server key or quota and try again.",
   503: "AI is unavailable. Check the server configuration.",
 };

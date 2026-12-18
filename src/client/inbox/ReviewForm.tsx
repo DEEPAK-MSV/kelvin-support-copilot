@@ -3,10 +3,12 @@ import type { Row, Decision, Update } from "../../shared/types";
 import { TextField, Button } from "../common/ui";
 export function ReviewForm({
   message,
+  saved,
   current,
   update,
 }: {
   message: Row;
+  saved: boolean;
   current: Decision;
   update: Update;
 }) {
@@ -14,6 +16,7 @@ export function ReviewForm({
     <>
       {message.draft && (
         <TextField
+          maxLength={4000}
           title="Suggested reply"
           rows={3}
           value={current.reply}
@@ -21,6 +24,7 @@ export function ReviewForm({
         />
       )}
       <TextField
+        maxLength={4000}
         title="Reviewer note"
         rows={2}
         placeholder="Add a correction, owner or handoff details…"
@@ -81,7 +85,10 @@ export function ReviewForm({
         )}
       </div>
       <p className="text-xs text-slate-500">
-        Saved in this browser only. No email, alert or ticket change is sent.
+        {saved
+          ? "Edits stay in this browser."
+          : "Storage unavailable. Export edits before refreshing."}{" "}
+        Nothing is sent.
       </p>
     </>
   );

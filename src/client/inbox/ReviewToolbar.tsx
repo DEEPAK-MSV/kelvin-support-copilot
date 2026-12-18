@@ -21,9 +21,11 @@ export function ReviewToolbar({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 className="font-bold tracking-tight text-3xl">Inbox review</h1>
+        <h1 className="font-bold tracking-tight text-3xl">
+          Support inbox review
+        </h1>
         <p className="mt-1 text-sm text-slate-500">
-          {date} · Ticket snapshot at {time(snapshot)} IST
+          Synthetic demo · {date} · Ticket snapshot at {time(snapshot)} IST
         </p>
       </div>
       <div className="flex items-center gap-5">
